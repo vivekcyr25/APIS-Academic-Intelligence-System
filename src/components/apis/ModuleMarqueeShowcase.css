@@ -1,0 +1,148 @@
+@keyframes apis-marquee-left {
+  from {
+    transform: translateX(calc(-1 * var(--cycle)));
+  }
+  to {
+    transform: translateX(calc(-2 * var(--cycle)));
+  }
+}
+
+@keyframes apis-marquee-right {
+  from {
+    transform: translateX(calc(-1 * var(--cycle)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@scope (.apis-marquee-root) {
+  :scope {
+    isolation: isolate;
+    width: 100%;
+  }
+
+  .apis-marquee-section {
+    --wide: 360px;
+    --narrow: 230px;
+    --gap: 12px;
+    --card-height: 172px;
+    --cycle: calc(3 * var(--wide) + 3 * var(--narrow) + 6 * var(--gap));
+    --duration: 58s;
+    --radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+  }
+
+  .apis-marquee-gallery {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  .apis-showcase-strip {
+    height: var(--card-height);
+    width: 100%;
+    position: relative;
+    overflow: clip;
+    border-radius: var(--radius);
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+  }
+
+  .apis-ticker {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+    animation: apis-marquee-left var(--duration) linear infinite;
+  }
+
+  .apis-ticker-reverse {
+    animation-name: apis-marquee-right;
+  }
+
+  .apis-showcase-strip:hover .apis-ticker {
+    animation-play-state: paused;
+  }
+
+  .apis-card-set {
+    display: flex;
+    align-items: stretch;
+    gap: var(--gap);
+    padding-right: var(--gap);
+    flex: none;
+  }
+
+  .apis-module-card {
+    position: relative;
+    flex: none;
+    height: var(--card-height);
+    border-radius: var(--radius);
+    overflow: hidden;
+    user-select: none;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .apis-module-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .apis-module-card.wide {
+    width: var(--wide);
+  }
+
+  .apis-module-card.narrow {
+    width: var(--narrow);
+  }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .apis-marquee-section {
+      --wide: 310px;
+      --narrow: 205px;
+      --card-height: 158px;
+      --duration: 48s;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .apis-marquee-section {
+      --wide: 264px;
+      --narrow: 192px;
+      --card-height: 148px;
+      --radius: 14px;
+      --duration: 40s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apis-ticker,
+    .apis-ticker-reverse {
+      animation: none;
+      transform: none;
+    }
+
+    .apis-showcase-strip {
+      overflow-x: auto;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+  }
+}

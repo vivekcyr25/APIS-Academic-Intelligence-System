@@ -36,9 +36,10 @@ const NavLink = memo(({ item }: { item: NavItem }) => {
     >
       {isActive && (
         <motion.div
-          layoutId="active-pill"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 rounded-full border border-border/60 bg-muted/50"
-          transition={{ type: 'spring', stiffness: 380, damping: 38 }}
         />
       )}
 
@@ -69,6 +70,14 @@ const MoreMenu = () => {
   // Close on route change
   useEffect(() => { setOpen(false); }, [location.pathname]);
 
+  // Close automatically when the user scrolls
+  useEffect(() => {
+    if (!open) return;
+    const handleScroll = () => setOpen(false);
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
+    return () => window.removeEventListener('scroll', handleScroll, { capture: true });
+  }, [open]);
+
   return (
     <div ref={ref} className="relative">
       <button
@@ -87,14 +96,15 @@ const MoreMenu = () => {
         {/* Active Pill (Liquid Glass) */}
         {(isActive || open) && (
           <motion.div
-            layoutId="active-pill"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 rounded-full border border-white/[0.14] gpu-accelerated shadow-[0_10px_28px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.12)]"
             style={{
               background: 'linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.035))',
               backdropFilter: 'blur(18px)',
               WebkitBackdropFilter: 'blur(18px)'
             }}
-            transition={{ type: 'spring', stiffness: 380, damping: 38 }}
           />
         )}
 

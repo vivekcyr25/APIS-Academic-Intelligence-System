@@ -1,6 +1,10 @@
-import { memo } from 'react';
+import { memo, lazy, Suspense } from 'react';
 import { AcademicDoodleWallpaper } from './AcademicDoodleWallpaper';
 import { useTheme } from '../../contexts/ThemeContext';
+
+const ThreeGlassSculpture = lazy(() =>
+  import('../ui/ThreeGlassSculpture').then((m) => ({ default: m.ThreeGlassSculpture }))
+);
 
 /**
  * NeuralBackground — Theme-aware Academic Study Wallpaper
@@ -36,6 +40,11 @@ export const NeuralBackground = memo(() => {
       <div className="academic-doodle-layer">
         <AcademicDoodleWallpaper />
       </div>
+
+      {/* 3.5. Dynamic 3D Translucent Glass Sculpture (site-wide, softly blurred) */}
+      <Suspense fallback={null}>
+        <ThreeGlassSculpture isDark={isDark} />
+      </Suspense>
 
       {/* 4. Peripheral Vignette / Edge Fade */}
       <div

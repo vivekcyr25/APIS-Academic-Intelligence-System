@@ -1,320 +1,490 @@
-import { memo } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Database, 
-  Brain, 
-  BarChart2, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2
-} from 'lucide-react';
+import { memo, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const steps = [
+gsap.registerPlugin(ScrollTrigger);
+
+interface WorkflowStage {
+  number: string;
+  tag: string;
+  title: string;
+  line1: string;
+  line2: string;
+  details: [string, string, string];
+  route: string;
+  routeLabel: string;
+  variant?: 'default' | 'warning' | 'highlight';
+}
+
+const STAGES: WorkflowStage[] = [
   {
     number: '01',
-    phase: 'DATA INGESTION & NORMALIZATION',
-    icon: Database,
-    title: 'COLLECT & UNIFY ACADEMIC RECORDS',
-    subtitle: 'Consolidating fragmented marks, attendance registers, and semester transcripts',
-    description:
-      'APIS ingests your continuous assessment (CA1, CA2), Mid-Term (MTE), and End-Term (ETE) marks alongside lecture attendance logs and syllabus structures. Instead of isolated spreadsheets or portals, every academic record is unified into a normalized personal vault.',
-    keyInsights: [
-      'Course Evaluation Splits (CA, MTE, ETE, Lab, Attendance)',
-      'Real-Time Lecture Attendance Registry & Shortage Limits',
-      'Accredited Credit Weights per Subject (Theory vs Lab vs Electives)',
+    tag: 'DATA INGESTION & NORMALIZATION',
+    title: 'Collect & unify academic records',
+    line1:
+      'APIS brings assessment scores, attendance, and syllabus data into one consistent academic record.',
+    line2:
+      'Instead of isolated spreadsheets or portals, every record is structured for reliable analysis.',
+    details: [
+      'CA1, CA2 & mid-term marks',
+      'End-term examination results',
+      'Lecture attendance & syllabus structure',
     ],
-    color: 'text-primary',
-    bg: 'bg-primary/10',
-    border: 'border-primary/20',
-    tagBg: 'bg-primary/15 text-teal-bright border-primary/30',
-    accentGrad: 'from-primary/15 via-transparent to-transparent'
+    route: '/upload',
+    routeLabel: 'Open Upload Center',
   },
   {
     number: '02',
-    phase: 'LONGITUDINAL PERSISTENCE',
-    icon: Brain,
-    title: 'BUILD LONGITUDINAL ACADEMIC MEMORY',
-    subtitle: 'Connecting completed terms into a continuous longitudinal history',
-    description:
-      'Individual terms usually get forgotten once grades are released. APIS stitches every completed semester into persistent Academic Memory — calculating term-over-term SGPA deltas, cumulative credit velocity, and multi-term performance consistency vectors.',
-    keyInsights: [
-      'Term-over-Term SGPA & Attendance Progression Deltas',
-      'Persistent Historical Memory & Cumulative CGPA Weighting',
-      'Consistency & Stability Index (0–100 Rating)',
+    tag: 'LONGITUDINAL PERFORMANCE MODEL',
+    title: 'Build longitudinal academic memory',
+    line1:
+      'APIS connects records across semesters to build a persistent view of academic progress.',
+    line2:
+      'It tracks cumulative performance, credit velocity, and consistency—not just the latest result.',
+    details: [
+      'Term-over-term GPA trends',
+      'Historical academic record',
+      'Consistency & stability indicators',
     ],
-    color: 'text-info',
-    bg: 'bg-info/10',
-    border: 'border-info/20',
-    tagBg: 'bg-info/15 text-info border-info/30',
-    accentGrad: 'from-info/15 via-transparent to-transparent'
+    route: '/semester-vault',
+    routeLabel: 'Explore Semester Vault',
   },
   {
     number: '03',
-    phase: 'DETERMINISTIC PATTERN ANALYSIS',
-    icon: BarChart2,
-    title: 'DETECT HIDDEN PATTERNS & RISKS',
-    subtitle: 'Algorithmic identification of grade velocity, credit exposure, and attendance drops',
-    description:
-      'The engine automatically detects academic vulnerabilities: high-credit subjects with lagging internal marks, attendance nearing the 75% mandatory threshold, and subject-type discrepancies (such as consistent drops in programming-heavy or math-heavy subjects).',
-    keyInsights: [
-      'Credit Density Exposure (High-credit subjects at risk)',
-      'Mandatory 75% Attendance Shortage Early-Warning Warnings',
-      'Subject Category Clustering (Weakness identification)',
+    tag: 'DETERMINISTIC PATTERN ANALYSIS',
+    title: 'Detect hidden patterns & risks',
+    line1:
+      'Rule-based checks identify academic vulnerabilities before they become difficult to recover from.',
+    line2:
+      'APIS flags credit exposure, attendance drops, and subject-level performance inconsistencies.',
+    details: [
+      'Credit & eligibility exposure',
+      'Attendance threshold alerts',
+      'Subject-level risk patterns',
     ],
-    color: 'text-amber',
-    bg: 'bg-amber/10',
-    border: 'border-amber/20',
-    tagBg: 'bg-amber/15 text-amber-bright border-amber/30',
-    accentGrad: 'from-amber/15 via-transparent to-transparent'
+    route: '/attendance',
+    routeLabel: 'Inspect Risk & Attendance',
+    variant: 'warning',
   },
   {
     number: '04',
-    phase: 'CONTEXTUAL REASONING LAYER',
-    icon: Sparkles,
-    title: 'AI CONTEXT INTERPRETATION',
-    subtitle: 'Grounded Large Language Models explaining patterns without hallucination',
-    description:
-      'AI acts strictly as an analytical layer over your verified records. It reasons through detected trends in plain language — explaining what caused performance shifts, how workload pressure is trending, and what specific factors require attention before finals.',
-    keyInsights: [
-      'Objective Plain-Language Retrospective Summaries',
-      'Workload Pressure Analysis (Balanced vs High-Concentration)',
-      'Zero Fabricated Metrics — 100% Grounded in User Data',
+    tag: 'CONTEXTUAL AI INTERPRETATION',
+    title: 'Interpret performance in context',
+    line1:
+      'AI explains verified trends in plain language, connecting performance shifts to measurable evidence.',
+    line2:
+      'It adds context to the numbers while keeping the underlying academic records authoritative.',
+    details: [
+      'Plain-language summaries',
+      'Workload & pressure insights',
+      'Evidence-grounded explanations',
     ],
-    color: 'text-teal-bright',
-    bg: 'bg-teal-bright/10',
-    border: 'border-teal-bright/20',
-    tagBg: 'bg-teal-bright/15 text-teal-bright border-teal-bright/30',
-    accentGrad: 'from-teal-bright/15 via-transparent to-transparent'
+    route: '/academic-intelligence',
+    routeLabel: 'Open Academic Intelligence',
   },
   {
     number: '05',
-    phase: 'STRATEGIC EXECUTION & ROADMAP',
-    icon: ArrowRight,
-    title: 'ACTIONABLE ACADEMIC RECOMMENDATIONS',
-    subtitle: 'Mathematical exam score targets, study schedules, and priority roadmaps',
-    description:
-      'Turn insights into immediate results. APIS calculates the exact End-Term Exam (ETE) scores needed in each subject to achieve your target letter grades (A+, O) and provides prioritized revision timelines to optimize your cumulative standing.',
-    keyInsights: [
-      'Target ETE Score Calculators for Desired Grade Boundaries',
-      'Tailored Study Priority Timelines based on Credit Impact',
-      'Proactive Risk Mitigation before Examination Deadlines',
+    tag: 'STRATEGIC EXECUTION & PLANNING',
+    title: 'Turn insights into actionable recommendations',
+    line1:
+      'APIS converts analysis into target scores, study priorities, and practical revision roadmaps.',
+    line2:
+      'Students can see what to focus on next—and how each action may affect their academic goals.',
+    details: [
+      'Target score calculations',
+      'Prioritized study timelines',
+      'Proactive risk mitigation',
     ],
-    color: 'text-success',
-    bg: 'bg-success/10',
-    border: 'border-success/20',
-    tagBg: 'bg-success/15 text-success border-success/30',
-    accentGrad: 'from-success/15 via-transparent to-transparent'
+    route: '/recommendations',
+    routeLabel: 'View Recommendations',
+    variant: 'highlight',
   },
 ];
 
-// Silky smooth luxury easing (Apple/Linear signature ease)
-const LUXURY_EASE = [0.22, 1, 0.36, 1];
-
-// Card container animation variant
-const cardVariants = {
-  hidden: { 
-    opacity: 0, 
-    scaleY: 0.94,
-    y: 22,
-  },
-  visible: { 
-    opacity: 1, 
-    scaleY: 1,
-    y: 0,
-    transition: { 
-      duration: 0.65, 
-      ease: LUXURY_EASE,
-      staggerChildren: 0.05,
-      delayChildren: 0.05
-    }
-  }
-};
-
-// Smooth elongated text stretch reveal variants
-const textStretchVariant = {
-  hidden: { 
-    opacity: 0, 
-    scaleY: 0.88, 
-    y: 12,
-  },
-  visible: { 
-    opacity: 1, 
-    scaleY: 1, 
-    y: 0,
-    transition: { 
-      duration: 0.55, 
-      ease: LUXURY_EASE 
-    }
-  }
-};
-
-const numberStretchVariant = {
-  hidden: { 
-    opacity: 0, 
-    scaleY: 0.75, 
-    scaleX: 1.15,
-    y: 15,
-  },
-  visible: { 
-    opacity: 1, 
-    scaleY: 1, 
-    scaleX: 1,
-    y: 0,
-    transition: { 
-      duration: 0.6, 
-      ease: LUXURY_EASE 
-    }
-  }
-};
-
-/**
- * HowApisWorks — Silky Smooth Elongated Stretch Pop-Up Flow
- */
 export const HowApisWorks = memo(() => {
-  return (
-    <section aria-label="How APIS works" className="w-full max-w-full space-y-6 sm:space-y-8 pt-6 pb-12">
-      {/* Section Header */}
-      <motion.div 
-        initial={{ opacity: 0, scaleY: 0.92, y: 15 }}
-        whileInView={{ opacity: 1, scaleY: 1, y: 0 }}
-        viewport={{ once: true, margin: '-30px' }}
-        transition={{ duration: 0.6, ease: LUXURY_EASE }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/60 pb-6 origin-bottom"
-      >
-        <div>
-          <span className="font-condensed-heading text-xs font-bold text-primary tracking-widest block mb-1">
-            CORE ARCHITECTURE & PIPELINE
-          </span>
-          <h2 className="font-condensed-heading text-3xl sm:text-4xl font-extrabold text-foreground tracking-wide">
-            HOW APIS WORKS — STEP BY STEP
-          </h2>
-        </div>
-        <p className="font-condensed text-base text-muted-foreground tracking-wide max-w-lg leading-relaxed">
-          A systematic 5-stage transformation turning scattered university marks and logs into verified, actionable intelligence.
-        </p>
-      </motion.div>
+  const navigate = useNavigate();
+  const pinSectionRef = useRef<HTMLDivElement>(null);
+  const stageRefs = useRef<(HTMLElement | null)[]>([]);
+  const markerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const auraRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
 
-      {/* Dynamic Size Stacked Step Frames with Silky Smooth Stretch Animation */}
-      <div className="w-full space-y-5 sm:space-y-6 relative">
-        {/* Subtle vertical connection spine */}
-        <div 
-          className="hidden md:block absolute left-[3.75rem] top-12 bottom-12 w-px bg-gradient-to-b from-teal/40 via-info/25 to-amber/40 pointer-events-none" 
-          aria-hidden="true" 
+  useEffect(() => {
+    const pinEl = pinSectionRef.current;
+    if (!pinEl) return;
+
+    const mm = gsap.matchMedia();
+
+    // Desktop & Tablet: Pinned 3D scrub storytelling
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      const stages = stageRefs.current.filter((el): el is HTMLElement => el !== null);
+      if (stages.length !== STAGES.length) return;
+
+      // Initial spatial placement: Chapter 01 in sharp foreground, 02-05 recessed in depth
+      stages.forEach((el, idx) => {
+        if (idx === 0) {
+          gsap.set(el, {
+            opacity: 1,
+            scale: 1,
+            z: 0,
+            y: 0,
+            force3D: true,
+            pointerEvents: 'auto',
+          });
+        } else {
+          gsap.set(el, {
+            opacity: 0,
+            scale: 0.9,
+            z: -110,
+            y: 32,
+            force3D: true,
+            pointerEvents: 'none',
+          });
+        }
+      });
+
+      let lastActiveIndex = -1;
+      const updateHud = (activeIndex: number) => {
+        if (activeIndex === lastActiveIndex) return;
+        lastActiveIndex = activeIndex;
+
+        if (counterRef.current) {
+          counterRef.current.textContent = `${String(activeIndex + 1).padStart(2, '0')} / 05`;
+        }
+        markerRefs.current.forEach((btn, idx) => {
+          if (!btn) return;
+          btn.dataset.active = idx === activeIndex ? 'true' : 'false';
+        });
+        if (auraRef.current) {
+          const isWarning = STAGES[activeIndex]?.variant === 'warning';
+          auraRef.current.style.background = isWarning
+            ? 'radial-gradient(620px circle at 50% 48%, rgba(228, 198, 109, 0.10), transparent 72%)'
+            : 'radial-gradient(620px circle at 50% 48%, rgba(31, 129, 118, 0.14), transparent 72%)';
+        }
+      };
+
+      updateHud(0);
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+      });
+
+      // 4 sequential transitions across the 5 chapters (GPU-composited transform + opacity only)
+      for (let i = 0; i < stages.length - 1; i++) {
+        const current = stages[i];
+        const next = stages[i + 1];
+        const slotStart = i * 1.0;
+
+        // Current chapter recedes into distant depth
+        tl.to(
+          current,
+          {
+            opacity: 0,
+            scale: 0.88,
+            z: -120,
+            y: -24,
+            force3D: true,
+            pointerEvents: 'none',
+            duration: 0.72,
+          },
+          slotStart + 0.18
+        );
+
+        // Next chapter emerges from distant background into sharp foreground
+        tl.fromTo(
+          next,
+          {
+            opacity: 0,
+            scale: 0.9,
+            z: -110,
+            y: 32,
+            force3D: true,
+            pointerEvents: 'none',
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            z: 0,
+            y: 0,
+            force3D: true,
+            pointerEvents: 'auto',
+            duration: 0.78,
+          },
+          slotStart + 0.28
+        );
+      }
+
+      // Hold final chapter briefly before unpinning cleanly
+      tl.to({}, { duration: 0.3 });
+
+      const st = ScrollTrigger.create({
+        animation: tl,
+        trigger: pinEl,
+        start: 'top 92px',
+        end: '+=2600',
+        pin: true,
+        scrub: 0.45,
+        fastScrollEnd: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const idx = Math.min(
+            STAGES.length - 1,
+            Math.max(0, Math.round(self.progress * (STAGES.length - 1)))
+          );
+          updateHud(idx);
+        },
+      });
+
+      triggerRef.current = st;
+
+      return () => {
+        st.kill();
+        triggerRef.current = null;
+      };
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
+
+  const scrollToChapter = (index: number) => {
+    const st = triggerRef.current;
+    if (!st) return;
+    const targetScroll = st.start + (st.end - st.start) * (index / (STAGES.length - 1));
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+  };
+
+  return (
+    <section
+      aria-label="How APIS works"
+      className="relative w-full py-6 selection:bg-primary/25 selection:text-primary"
+    >
+      {/* Desktop & Tablet Pinned 3D Storytelling Chamber */}
+      <div
+        ref={pinSectionRef}
+        className="hidden md:flex flex-col justify-between min-h-[calc(100vh-112px)] py-6 relative"
+      >
+        {/* Subtle atmospheric emerald illumination responding to active chapter */}
+        <div
+          ref={auraRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-all duration-700"
+          style={{
+            background:
+              'radial-gradient(620px circle at 50% 48%, rgba(31, 129, 118, 0.14), transparent 72%)',
+          }}
         />
 
-        {steps.map((step) => {
-          const Icon = step.icon;
+        {/* Top Editorial Header + Minimal Progress Indicator */}
+        <div className="relative z-10 flex items-end justify-between gap-6 border-b border-border/30 pb-5">
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+              APIS / ACADEMIC INTELLIGENCE SYSTEM
+            </p>
+            <h2 className="font-serif text-4xl lg:text-[46px] font-normal leading-[1.06] tracking-[-0.02em] text-foreground">
+              How APIS works
+            </h2>
+          </div>
 
-          return (
-            <motion.div
-              key={step.number}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-40px' }}
-              whileHover={{ 
-                scale: 1.008,
-                borderColor: 'rgba(255,255,255,0.2)'
-              }}
-              style={{
-                contain: 'content',
-                willChange: 'transform, opacity'
-              }}
-              className="w-full relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/60 bg-card/90 backdrop-blur-md shadow-sm transition-all duration-300 origin-bottom"
+          {/* Minimal 01 / 05 Progress Indicator */}
+          <div className="flex items-center gap-4 pb-1">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Workflow chapters">
+              {STAGES.map((stage, idx) => (
+                <button
+                  key={stage.number}
+                  ref={(el) => {
+                    markerRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  data-active={idx === 0 ? 'true' : 'false'}
+                  onClick={() => scrollToChapter(idx)}
+                  aria-label={`Jump to stage ${stage.number}: ${stage.title}`}
+                  className="h-1.5 rounded-full transition-all duration-300 cursor-pointer bg-border/60 w-3 data-[active=true]:w-7 data-[active=true]:bg-primary hover:bg-primary/60"
+                />
+              ))}
+            </div>
+            <span
+              ref={counterRef}
+              className="text-xs font-semibold tracking-[0.18em] text-foreground/85 tabular-nums min-w-[54px] text-right"
             >
-              {/* Soft corner gradient accent */}
-              <div 
-                className={`absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl ${step.accentGrad} opacity-40 rounded-bl-full pointer-events-none transition-opacity duration-500`}
-                aria-hidden="true"
-              />
+              01 / 05
+            </span>
+          </div>
+        </div>
 
-              <div className="p-6 sm:p-8 lg:p-9 relative z-10">
-                <div className="flex flex-col md:flex-row md:items-start gap-5 sm:gap-7 lg:gap-8">
-                  {/* Step Number & Icon Capsule */}
-                  <div className="flex items-center md:flex-col gap-4 shrink-0 md:w-20 text-center">
-                    <motion.span 
-                      variants={numberStretchVariant}
-                      className="font-condensed font-black text-4xl sm:text-5xl text-muted-foreground/50 transition-colors select-none tracking-tight origin-bottom block"
+        {/* 3D Perspective Stage Chamber (One Stage at a Time) */}
+        <div
+          className="relative z-10 flex-1 flex items-center justify-center my-6"
+          style={{ perspective: '1400px' }}
+        >
+          <div
+            className="relative w-full max-w-4xl min-h-[340px]"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            {STAGES.map((stage, idx) => {
+              const isWarning = stage.variant === 'warning';
+              return (
+                <article
+                  key={stage.number}
+                  ref={(el) => {
+                    stageRefs.current[idx] = el;
+                  }}
+                  className="absolute inset-0 flex flex-col justify-center rounded-3xl px-8 py-9 lg:px-12 lg:py-11 bg-card/85 shadow-[0_24px_64px_rgba(0,0,0,0.28)]"
+                  style={{ willChange: 'transform, opacity' }}
+                >
+                  <div className="flex items-start gap-7 lg:gap-9">
+                    {/* Chapter Number */}
+                    <div
+                      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold tabular-nums select-none ${
+                        isWarning
+                          ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/35'
+                          : 'bg-primary/15 text-primary ring-1 ring-primary/35'
+                      }`}
                     >
-                      {step.number}
-                    </motion.span>
-
-                    <motion.div
-                      variants={textStretchVariant}
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${step.bg} border ${step.border} flex items-center justify-center shrink-0 shadow-inner`}
-                      aria-hidden="true"
-                    >
-                      <Icon className={`w-6 h-6 sm:w-7 sm:h-7 ${step.color}`} />
-                    </motion.div>
-                  </div>
-
-                  {/* Main Content Body */}
-                  <div className="flex-1 min-w-0 space-y-3">
-                    <div className="space-y-1">
-                      {/* Phase Tag */}
-                      <motion.div variants={textStretchVariant} className="flex flex-wrap items-center gap-2 mb-1.5 origin-left">
-                        <span className={`font-condensed text-xs font-black uppercase px-3 py-1 rounded-full border tracking-widest ${step.tagBg}`}>
-                          {step.phase}
-                        </span>
-                      </motion.div>
-
-                      {/* Title */}
-                      <motion.h3 
-                        variants={textStretchVariant}
-                        className="font-condensed-heading text-xl sm:text-2xl lg:text-3xl font-black text-foreground tracking-wide break-words origin-bottom"
-                      >
-                        {step.title}
-                      </motion.h3>
-                      
-                      {/* Subtitle */}
-                      <motion.p 
-                        variants={textStretchVariant}
-                        className="font-condensed text-sm sm:text-base font-semibold text-primary tracking-wider"
-                      >
-                        {step.subtitle}
-                      </motion.p>
+                      {stage.number}
                     </div>
 
-                    {/* Description Paragraph */}
-                    <motion.p 
-                      variants={textStretchVariant}
-                      className="font-condensed text-base sm:text-lg text-muted-foreground leading-relaxed font-medium tracking-wide origin-bottom"
-                    >
-                      {step.description}
-                    </motion.p>
+                    {/* Chapter Content */}
+                    <div className="flex-1 min-w-0 space-y-4">
+                      <div className="flex items-center justify-between gap-4">
+                        <p
+                          className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${
+                            isWarning ? 'text-amber-400' : 'text-primary'
+                          }`}
+                        >
+                          {stage.tag}
+                        </p>
 
-                    {/* Bulleted Insights List */}
-                    <motion.div 
-                      variants={textStretchVariant}
-                      className="pt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 border-t border-border/50"
-                    >
-                      {step.keyInsights.map((insight, i) => (
-                        <div key={i} className="flex items-start gap-2 text-xs sm:text-sm font-condensed text-foreground/75 font-semibold tracking-wider">
-                          <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                          <span className="leading-snug">{insight}</span>
-                        </div>
-                      ))}
-                    </motion.div>
+                        <button
+                          type="button"
+                          onClick={() => navigate(stage.route)}
+                          className={`inline-flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer ${
+                            isWarning
+                              ? 'text-amber-300/90 hover:text-amber-200'
+                              : 'text-primary hover:text-primary/80'
+                          }`}
+                        >
+                          <span>{stage.routeLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <h3 className="font-serif text-3xl lg:text-[38px] font-normal leading-[1.12] tracking-[-0.02em] text-foreground">
+                        {stage.title}
+                      </h3>
+
+                      <div className="space-y-1.5 text-[15px] lg:text-base font-normal leading-relaxed text-muted-foreground max-w-2xl">
+                        <p>{stage.line1}</p>
+                        <p>{stage.line2}</p>
+                      </div>
+
+                      <div className="pt-4 mt-2 border-t border-border/25">
+                        <ul className="grid grid-cols-3 gap-4">
+                          {stage.details.map((detail) => (
+                            <li
+                              key={detail}
+                              className="flex items-center gap-2.5 text-[13px] font-medium text-foreground/80"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                                  isWarning ? 'bg-amber-400' : 'bg-primary'
+                                }`}
+                              />
+                              <span>{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Subtle Editorial Footer */}
+        <div className="relative z-10 flex items-center justify-between border-t border-border/25 pt-4 text-[11px] font-medium tracking-[0.16em] text-muted-foreground/70 uppercase">
+          <span>APIS — ACADEMIC INTELLIGENCE SYSTEM</span>
+          <span>VERIFIED DATA → CLEAR INSIGHT → BETTER ACTION</span>
+        </div>
       </div>
 
-      {/* Bottom Clarification */}
-      <motion.div 
-        initial={{ opacity: 0, scaleY: 0.9 }}
-        whileInView={{ opacity: 1, scaleY: 1 }}
-        viewport={{ once: true, margin: '-20px' }}
-        transition={{ duration: 0.5, ease: LUXURY_EASE }}
-        className="p-4 sm:p-5 rounded-2xl border border-border/60 bg-muted/50 text-center origin-bottom"
-      >
-        <p className="font-condensed text-xs sm:text-sm text-foreground/80 font-semibold tracking-wide">
-          AI acts as an analytical reasoning layer over your records — never guessing or generating fake academic statistics.
-        </p>
-      </motion.div>
+      {/* Mobile & Reduced-Motion Clean Editorial Flow (No Pinning Compromise) */}
+      <div className="md:hidden space-y-6">
+        <div className="border-b border-border/30 pb-5 space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+            APIS / ACADEMIC INTELLIGENCE SYSTEM
+          </p>
+          <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-foreground">
+            How APIS works
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            From scattered university records to clear, actionable academic intelligence.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {STAGES.map((stage) => {
+            const isWarning = stage.variant === 'warning';
+            return (
+              <article
+                key={stage.number}
+                className="rounded-2xl p-5 bg-card/45 backdrop-blur-sm space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-xs font-semibold tabular-nums ${
+                      isWarning ? 'text-amber-400' : 'text-primary'
+                    }`}
+                  >
+                    {stage.number} — {stage.tag}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => navigate(stage.route)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-primary"
+                  >
+                    <span>{stage.routeLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <h3 className="font-serif text-2xl font-normal leading-snug tracking-[-0.015em] text-foreground">
+                  {stage.title}
+                </h3>
+
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {stage.line1} {stage.line2}
+                </p>
+
+                <ul className="pt-3 border-t border-border/25 space-y-1.5">
+                  {stage.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex items-center gap-2 text-xs font-medium text-foreground/80"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isWarning ? 'bg-amber-400' : 'bg-primary'
+                        }`}
+                      />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 });

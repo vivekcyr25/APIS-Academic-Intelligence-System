@@ -55,7 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {isLoading ? (
           <>
             <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden />
-            <span>{typeof children === 'string' ? children : 'Working…'}</span>
+            <span>{typeof children === 'string' ? children : 'Signing in…'}</span>
           </>
         ) : (
           children

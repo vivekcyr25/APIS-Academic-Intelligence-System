@@ -1,14 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&display=swap');
-
-@font-face {
-  font-family: 'Ikaros';
-  src: url('./assets/fonts/Ikaros.woff2') format('woff2'),
-       url('./assets/fonts/Ikaros.woff') format('woff'),
-       url('./assets/fonts/Ikaros.ttf') format('truetype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -95,7 +85,7 @@ html.origami-active::view-transition-new(root) {
 
 
 .font-condensed {
-  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  font-family: 'Geist', 'Inter', sans-serif;
   letter-spacing: 0.03em;
 }
 
@@ -109,7 +99,7 @@ html.origami-active::view-transition-new(root) {
 
 /* Welcome / brand hero */
 .font-hero {
-  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+  font-family: 'Instrument Serif', 'Geist', Georgia, serif !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
   line-height: 1.1 !important;
@@ -284,7 +274,7 @@ html.origami-active::view-transition-new(root) {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-family: 'Instrument Serif', 'Geist', Georgia, serif;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -293,7 +283,7 @@ html.origami-active::view-transition-new(root) {
   }
 
   .font-heading {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-family: 'Instrument Serif', 'Geist', Georgia, serif;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -302,7 +292,7 @@ html.origami-active::view-transition-new(root) {
   h1.font-hero,
   h2.font-hero,
   .font-hero {
-    font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+    font-family: 'Instrument Serif', 'Geist', Georgia, serif !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em !important;
     line-height: 1.1 !important;
@@ -526,7 +516,7 @@ html.origami-active::view-transition-new(root) {
 }
 
 .font-signature {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', 'Inter', sans-serif;
   font-weight: 200;
   letter-spacing: 0.1em;
   opacity: 0.5;
@@ -647,7 +637,7 @@ img { max-width: 100%; height: auto; }
 .sf-neural-grid.e-grid {
   background: transparent !important;
   border: none !important;
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Geist', 'Inter', sans-serif !important;
   color: rgba(255,255,255,0.85) !important;
 }
 

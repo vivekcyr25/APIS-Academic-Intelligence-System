@@ -46,7 +46,9 @@ export const MobileBottomNav = ({ onMenuClick }: { onMenuClick: () => void }) =>
                 </span>
                 {isActive && (
                   <motion.div
-                    layoutId="mobile-active"
+                    initial={{ opacity: 0, scaleX: 0.4 }}
+                    animate={{ opacity: 1, scaleX: 1 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute -top-0.5 w-5 h-0.5 bg-primary rounded-full"
                   />
                 )}

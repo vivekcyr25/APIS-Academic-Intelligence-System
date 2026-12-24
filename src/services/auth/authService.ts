@@ -54,7 +54,23 @@ export const getUserProfile = async (uid: string): Promise<UserProfile> => {
 
 export const loginUser = async (email: string, pass: string): Promise<UserProfile> => {
   const userCredential = await signInWithEmailAndPassword(auth, email, pass);
-  return getUserProfile(userCredential.user.uid);
+  const user = userCredential.user;
+  try {
+    return await getUserProfile(user.uid);
+  } catch {
+    const profile: UserProfile = {
+      id: user.uid,
+      name: user.displayName || (user.email ? user.email.split('@')[0] : 'Scholar'),
+      regNo: '',
+      email: user.email || email,
+      photoURL: user.photoURL || '',
+      createdAt: serverTimestamp(),
+      umsConnected: false,
+      onboardingCompleted: false,
+    };
+    await setDoc(doc(db, 'users', user.uid), profile, { merge: true });
+    return profile;
+  }
 };
 
 export const logoutUser = async () => {

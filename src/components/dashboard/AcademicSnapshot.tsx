@@ -85,8 +85,8 @@ export const AcademicSnapshot = memo(({
           <span className="font-condensed-heading text-xs font-bold text-primary tracking-widest block mb-1">
             REALTIME REGISTRY
           </span>
-          <h2 className="font-condensed-heading text-2xl sm:text-3xl font-extrabold text-white tracking-wide">
-            ACADEMIC SNAPSHOT
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-foreground tracking-[-0.02em]">
+            Academic Snapshot
           </h2>
         </div>
         <p className="font-condensed text-sm sm:text-base text-muted-foreground tracking-wide">

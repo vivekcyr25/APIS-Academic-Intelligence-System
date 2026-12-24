@@ -1,11 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { 
   onAuthStateChanged, 
-  type User as FirebaseUser, 
   signInWithPopup, 
   GoogleAuthProvider,
   signOut,
-  signInWithEmailAndPassword
 } from 'firebase/auth';
 import { auth, db, clearFirebaseCache } from '../services/firebase/config';
 import { doc, onSnapshot } from 'firebase/firestore';
@@ -38,63 +36,77 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
-      try {
-        if (firebaseUser) {
+    let unsubscribeProfile: (() => void) | undefined;
 
-          
-          const userRef = doc(db, 'users', firebaseUser.uid);
-          const unsubscribeProfile = onSnapshot(userRef, (docSnap) => {
-            const data = docSnap.exists() ? docSnap.data() : {};
-            
-            // Fallback Chain: Firestore Name -> Firebase DisplayName -> Email Prefix -> "Scholar"
-            const rawName = data.name || firebaseUser.displayName || (firebaseUser.email ? firebaseUser.email.split('@')[0] : 'Scholar');
-            
-            // Clean name (Title Case, First Name only for UI if needed)
-            const cleanName = rawName
-              .split(' ')[0] // First name only as per Phase 8.6 requirements
-              .replace(/[^a-zA-Z]/g, '') // Remove symbols if email prefix
-              .charAt(0).toUpperCase() + rawName.split(' ')[0].slice(1).toLowerCase();
+    const unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
+      unsubscribeProfile?.();
+      unsubscribeProfile = undefined;
 
-            const profilePhoto = data.photoURL || firebaseUser.photoURL || '';
-
-            setUser({
-              ...data,
-              uid: firebaseUser.uid,
-              id: firebaseUser.uid,
-              name: cleanName,
-              fullName: rawName,
-              email: firebaseUser.email || '',
-              photoURL: profilePhoto,
-              onboardingCompleted: data.onboardingCompleted || false,
-              lastBackupAt: data.lastBackupAt || null, // For backup tracking
-            } as UserProfile);
-            
-            setLoading(false);
-          }, (err) => {
-            setLoading(false);
-          });
-
-          return () => unsubscribeProfile();
-        } else {
-          setUser(null);
-          setLoading(false);
-        }
-      } catch (err: any) {
-        setError(err.message);
+      if (!firebaseUser) {
+        setUser(null);
         setLoading(false);
+        return;
       }
+
+      const buildProfile = (data: Record<string, any> = {}) => {
+        const rawName =
+          data.name ||
+          firebaseUser.displayName ||
+          (firebaseUser.email ? firebaseUser.email.split('@')[0] : 'Scholar');
+        const first = String(rawName).split(' ')[0] || 'Scholar';
+        const cleanName =
+          first.replace(/[^a-zA-Z]/g, '').charAt(0).toUpperCase() +
+          first.replace(/[^a-zA-Z]/g, '').slice(1).toLowerCase();
+
+        return {
+          ...data,
+          uid: firebaseUser.uid,
+          id: firebaseUser.uid,
+          name: cleanName || 'Scholar',
+          fullName: rawName,
+          email: firebaseUser.email || '',
+          photoURL: data.photoURL || firebaseUser.photoURL || '',
+          onboardingCompleted: data.onboardingCompleted || false,
+          lastBackupAt: data.lastBackupAt || null,
+        } as UserProfile;
+      };
+
+      // Do not block the login screen on Firestore — auth is enough to proceed.
+      setUser(buildProfile());
+      setLoading(false);
+
+      const userRef = doc(db, 'users', firebaseUser.uid);
+      unsubscribeProfile = onSnapshot(
+        userRef,
+        (docSnap) => {
+          const data = docSnap.exists() ? docSnap.data() : {};
+          setUser(buildProfile(data));
+        },
+        () => {
+          // Keep the Firebase Auth profile if Firestore is slow/unavailable.
+        }
+      );
     });
 
-    return () => unsubscribeAuth();
+    return () => {
+      unsubscribeProfile?.();
+      unsubscribeAuth();
+    };
   }, []);
 
   const loginWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
     try {
       await signInWithPopup(auth, provider);
     } catch (err: any) {
-      throw err;
+      if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') {
+        throw new Error('Google sign-in was cancelled.');
+      }
+      if (err?.code === 'auth/popup-blocked') {
+        throw new Error('The Google sign-in popup was blocked. Allow popups for this site.');
+      }
+      throw new Error(err?.message || 'Google authentication failed.');
     }
   };
 
@@ -103,7 +115,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await signOut(auth);
       await clearFirebaseCache();
       setUser(null);
-      window.location.href = '/login';
+      const base = import.meta.env.BASE_URL || '/';
+      window.location.href = `${base}#/login`;
     } catch (err: any) {
       throw err;
     }

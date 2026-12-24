@@ -215,7 +215,7 @@ const Marks = () => {
       {/* Header Section */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black font-heading tracking-tight mb-2">Marks Core</h1>
+          <h1 className="font-serif text-4xl sm:text-[44px] font-normal tracking-[-0.02em] leading-[1.08] text-foreground mb-2">Marks Core</h1>
           <p className="text-muted-foreground font-medium">Manage and optimize your academic performance metrics</p>
         </div>
         <div className="flex items-center gap-3">

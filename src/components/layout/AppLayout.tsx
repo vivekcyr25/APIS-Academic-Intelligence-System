@@ -79,7 +79,7 @@ export const AppLayout = () => {
 
   return (
     <div
-      className="flex flex-col min-h-screen text-foreground relative overflow-hidden bg-background"
+      className="flex flex-col min-h-screen text-foreground relative overflow-x-clip bg-background"
       style={{
         background: isDark ? '#17201F' : '#F7F4EC',
         transition: 'background 0.3s ease',

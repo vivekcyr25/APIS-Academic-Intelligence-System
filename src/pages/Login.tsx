@@ -53,7 +53,14 @@ const Login = () => {
       await loginUser(email, password);
       // Redirect logic handled by useEffect + handleAuthSuccess
     } catch (err: any) {
-      setError(err.message || 'Verification failed.');
+      const code = err?.code as string | undefined;
+      const mapped =
+        code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'
+          ? 'Email or password is incorrect.'
+          : code === 'auth/too-many-requests'
+            ? 'Too many attempts. Wait a minute and try again.'
+            : err.message || 'Verification failed.';
+      setError(mapped);
       setIsEmailLoading(false);
     }
   };
@@ -64,9 +71,9 @@ const Login = () => {
     setError('');
     try {
       await loginWithGoogle();
-      // AuthProvider handles state, useEffect triggers transition
     } catch (err: any) {
       setError(err.message || 'Google authentication failed.');
+    } finally {
       setIsGoogleLoading(false);
     }
   };
@@ -102,7 +109,6 @@ const Login = () => {
               isLoading={isGoogleLoading}
               className="w-full h-14 rounded-2xl gap-3 font-bold bg-white/5 border-white/10 hover:bg-white/10"
             >
-              {!isGoogleLoading && <GoogleIcon />}
               Continue with Google
             </Button>
           </div>

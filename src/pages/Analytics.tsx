@@ -91,8 +91,8 @@ const Analytics = () => {
         <span className="font-condensed-heading text-xs font-bold text-primary tracking-widest block mb-1">
           PERFORMANCE INSIGHTS
         </span>
-        <h1 className="font-condensed-heading text-4xl sm:text-5xl font-black tracking-wide text-white mb-2">
-          DEEP ANALYTICS & VISUALIZATIONS
+        <h1 className="font-serif text-4xl sm:text-[44px] font-normal tracking-[-0.02em] leading-[1.08] text-foreground mb-2">
+          Deep Analytics &amp; Visualizations
         </h1>
         <p className="font-condensed text-base text-muted-foreground font-medium tracking-wide">
           Multi-dimensional academic performance breakdown across components and subjects

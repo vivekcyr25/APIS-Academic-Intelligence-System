@@ -25,7 +25,7 @@ const PrivacyPolicy = () => {
           <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 border border-primary/30">
             <Shield className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-black mb-4">Privacy Policy</h1>
+          <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-[-0.02em] leading-[1.08] mb-4">Privacy Policy</h1>
           <p className="text-xl text-muted-foreground font-medium">Transparent data governance for your academic evolution.</p>
         </header>
 

@@ -76,8 +76,8 @@ const IntelligenceDashboard = () => {
             LONGITUDINAL ANALYTICS
           </span>
           <div className="flex items-center gap-3 mb-1">
-            <h1 className="font-condensed-heading text-4xl sm:text-5xl font-black tracking-wide text-white">
-              ACADEMIC INTELLIGENCE
+            <h1 className="font-serif text-4xl sm:text-[44px] font-normal tracking-[-0.02em] leading-[1.08] text-foreground">
+              Academic Intelligence
             </h1>
             <span className="provenance-tag font-condensed">
               Verified Records

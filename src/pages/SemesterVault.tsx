@@ -300,8 +300,8 @@ const SemesterVault = () => {
             </motion.div>
             <StatusLabel show={!!syncStatus} label={syncStatus === 'sync' ? 'Syncing Memory' : 'Synced to Vault'} type={syncStatus as any} />
           </div>
-          <h1 className="font-condensed-heading text-4xl sm:text-5xl font-black tracking-wide text-white mb-2">
-            SEMESTER VAULT & CURRICULUM
+          <h1 className="font-serif text-4xl sm:text-[44px] font-normal tracking-[-0.02em] leading-[1.08] text-foreground mb-2">
+            Semester Vault &amp; Curriculum
           </h1>
           <p className="font-condensed text-base text-muted-foreground font-medium tracking-wide">
             Your long-term verified academic records, credit contributions, and course syllabus timelines

@@ -30,7 +30,7 @@ export const checkSystemHealth = async (): Promise<SystemStatus> => {
     const baseUrl = getApiBaseUrl();
     const res = await fetch(`${baseUrl}/api/health`, {
       method: 'GET',
-      signal: AbortSignal.timeout(5000), // 5s timeout
+      signal: AbortSignal.timeout(60000), // Render free tier can take ~50s to wake
     });
     if (res.ok) {
       const data = await res.json();

@@ -9,6 +9,7 @@ import { Card } from '../components/ui/Card.tsx';
 import { Badge } from '../components/ui/Badge.tsx';
 import { ApisActionButton } from '../components/apis/ApisActionButton.tsx';
 import { ApisSectionHeader } from '../components/apis/ApisSectionHeader.tsx';
+import { ModuleMarqueeShowcase } from '../components/apis/ModuleMarqueeShowcase.tsx';
 import {
   GraduationCap,
   BookOpen,
@@ -293,8 +294,8 @@ const Dashboard = () => {
               <span className="font-condensed-heading text-xs font-bold text-primary tracking-widest uppercase">
                 REASONING LAYER
               </span>
-              <h3 className="font-condensed-heading text-xl sm:text-2xl font-bold text-white tracking-wide">
-                ACADEMIC INTERPRETATION & CONTEXT
+              <h3 className="font-serif text-2xl sm:text-3xl font-normal text-foreground tracking-[-0.02em]">
+                Academic Interpretation &amp; Context
               </h3>
               {tipLoading && <Loader2 className="w-3.5 h-3.5 text-primary animate-spin" />}
               <span className="provenance-tag font-condensed">
@@ -333,9 +334,9 @@ const Dashboard = () => {
         <div className="lg:col-span-2">
           <Card className="h-full min-h-[380px] flex flex-col p-6 sm:p-7 border-white/[0.08]">
             <ApisSectionHeader
-              title="ACADEMIC HISTORY"
+              title="Academic History"
               description="Longitudinal SGPA trend across completed semesters"
-              titleClassName="font-condensed-heading text-xl sm:text-2xl font-bold tracking-wide text-white mb-1"
+              titleClassName="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-foreground mb-1"
               descriptionClassName="font-condensed text-sm text-muted-foreground font-medium tracking-wide"
               className="mb-6"
               rightAction={
@@ -459,6 +460,11 @@ const Dashboard = () => {
           {/* Academic Memory Backup Status */}
           <AcademicHealthSnapshot />
         </div>
+      </div>
+
+      {/* Connected APIS Modules Showcase */}
+      <div className="pt-2">
+        <ModuleMarqueeShowcase />
       </div>
     </div>
   );
