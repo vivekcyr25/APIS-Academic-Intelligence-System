@@ -135,9 +135,9 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
             exit={{ opacity: 0, scale: 0.96, y: 20 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "rounded-3xl flex flex-col overflow-hidden transition-all duration-500 mt-6 relative",
-              "backdrop-blur-2xl border border-white/10 bg-[rgba(10,8,22,0.92)]",
-              "shadow-[0_0_80px_rgba(31, 129, 118, 0.15)]",
+              "rounded-2xl flex flex-col overflow-hidden transition-all duration-500 mt-6 relative",
+              "backdrop-blur-xl border border-border/45 bg-card/85",
+              "shadow-[0_24px_64px_rgba(0,0,0,0.38)]",
               isExpanded ? "h-[800px]" : "h-[520px]"
             )}
           >
@@ -189,28 +189,20 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
               </svg>
             </div>
 
-            {/* Ambient Corner Glow */}
-            <div 
-              className="absolute top-0 right-0 w-80 h-80 bg-primary/10 rounded-full blur-[90px] pointer-events-none"
-              aria-hidden="true"
-            />
-
-            {/* ── AI Header with Elongated Condensed Typography ── */}
-            <div className="p-6 sm:p-7 border-b border-white/5 flex items-center justify-between bg-white/[0.02] relative z-10">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-teal/20 border border-primary/30 flex items-center justify-center text-teal-bright relative shadow-inner">
-                  <Sparkles className="w-6 h-6" />
+            {/* ── AI Header with Instrument Serif & Geist Sans ── */}
+            <div className="p-5 sm:p-6 border-b border-border/40 flex items-center justify-between bg-background/35 relative z-10">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-primary/12 border border-primary/25 flex items-center justify-center text-primary relative">
+                  <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-condensed-heading text-xl sm:text-2xl font-black tracking-wide text-white">
-                      ACADEMIC INTELLIGENCE CONSOLE
-                    </h3>
-                  </div>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <div className={cn("w-2 h-2 rounded-full", error ? "bg-red-400" : "bg-emerald-400 animate-pulse")} />
-                    <span className={cn("font-condensed text-xs font-bold uppercase tracking-widest", error ? "text-red-400" : "text-emerald-400/90")}>
-                      {error ? "CONNECTION LOST" : "CONTEXT ENGINE READY"}
+                  <h3 className="font-serif text-2xl sm:text-[28px] font-normal tracking-[-0.02em] leading-none text-foreground">
+                    Academic Intelligence Console
+                  </h3>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <div className={cn("w-1.5 h-1.5 rounded-full", error ? "bg-rose-400" : "bg-primary animate-pulse")} />
+                    <span className={cn("text-[11px] font-medium uppercase tracking-[0.16em]", error ? "text-rose-400" : "text-muted-foreground")}>
+                      {error ? "Connection lost" : "Context engine ready"}
                     </span>
                   </div>
                 </div>
@@ -249,18 +241,18 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
                     )}
                   >
                     <div className={cn(
-                      "w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg border",
+                      "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border",
                       msg.role === 'user'
-                        ? "bg-primary text-white border-primary/50 shadow-[0_0_15px_rgba(31, 129, 118, 0.4)]"
-                        : "bg-white/5 text-teal-bright border-white/10"
+                        ? "bg-primary text-primary-foreground border-primary/40"
+                        : "bg-background/50 text-primary border-border/50"
                     )}>
                       {msg.role === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                     </div>
                     <div className={cn(
-                      "max-w-[85%] px-5 py-4 rounded-2xl font-condensed text-base font-medium tracking-wide leading-relaxed",
+                      "max-w-[85%] px-4 py-3.5 rounded-2xl text-sm font-normal leading-relaxed",
                       msg.role === 'user'
-                        ? "bg-primary/30 text-white rounded-tr-none border border-primary/30 shadow-[0_4px_20px_rgba(31, 129, 118, 0.15)]"
-                        : "bg-white/[0.04] text-white/90 rounded-tl-none border border-white/[0.08]"
+                        ? "bg-primary/20 text-foreground rounded-tr-none border border-primary/25"
+                        : "bg-background/45 text-foreground/90 rounded-tl-none border border-border/40"
                     )}>
                       {msg.role === 'user' ? (
                         <p>{msg.content}</p>
@@ -275,19 +267,19 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
                                 </div>
                               ),
                               thead: ({ node, ...props }) => (
-                                <thead className="bg-white/[0.08] border-b border-white/15 text-teal-bright font-condensed tracking-wider uppercase font-bold text-xs" {...props} />
+                                <thead className="bg-background/60 border-b border-border/50 text-primary tracking-wider uppercase font-semibold text-xs" {...props} />
                               ),
                               tbody: ({ node, ...props }) => (
-                                <tbody className="divide-y divide-white/10 font-condensed tracking-wide text-xs sm:text-sm" {...props} />
+                                <tbody className="divide-y divide-border/35 text-xs sm:text-sm" {...props} />
                               ),
                               tr: ({ node, ...props }) => (
-                                <tr className="hover:bg-white/[0.03] transition-colors" {...props} />
+                                <tr className="hover:bg-foreground/[0.03] transition-colors" {...props} />
                               ),
                               th: ({ node, ...props }) => (
-                                <th className="px-4 py-3 text-teal-bright font-bold border-r border-white/10 last:border-r-0" {...props} />
+                                <th className="px-4 py-3 text-primary font-semibold border-r border-border/35 last:border-r-0" {...props} />
                               ),
                               td: ({ node, ...props }) => (
-                                <td className="px-4 py-3 text-white/90 border-r border-white/10 last:border-r-0 align-top leading-relaxed" {...props} />
+                                <td className="px-4 py-3 text-foreground/90 border-r border-border/35 last:border-r-0 align-top leading-relaxed" {...props} />
                               ),
                             }}
                           >
@@ -304,8 +296,8 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
                   <div className="w-9 h-9 rounded-xl bg-white/5 text-primary border border-white/10 flex items-center justify-center">
                     <Loader2 className="w-4 h-4 animate-spin" />
                   </div>
-                  <div className="bg-white/5 px-5 py-4 rounded-2xl rounded-tl-none border border-white/8">
-                    <span className="font-condensed text-sm text-teal-bright/80 font-bold uppercase tracking-widest">
+                  <div className="bg-background/45 px-4 py-3.5 rounded-2xl rounded-tl-none border border-border/40">
+                    <span className="text-xs text-primary font-medium uppercase tracking-widest">
                       Synthesizing academic reflection...
                     </span>
                   </div>
@@ -314,7 +306,7 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
             </div>
 
             {/* ── Input Node ── */}
-            <div className="p-5 sm:p-6 border-t border-white/5 bg-white/[0.02] backdrop-blur-3xl relative z-10">
+            <div className="p-4 sm:p-5 border-t border-border/40 bg-background/35 relative z-10">
               <div className="relative flex items-center gap-3">
                 <input
                   type="text"
@@ -322,16 +314,16 @@ const NeuralConsole = ({ isOpen, onClose }: NeuralConsoleProps) => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                  className="flex-1 bg-white/[0.04] border border-white/10 rounded-2xl pl-5 pr-16 py-4 font-condensed text-base font-medium tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all placeholder:text-white/30 placeholder:font-condensed placeholder:tracking-wide"
+                  className="flex-1 bg-background/50 border border-border/50 rounded-xl pl-4 pr-14 py-3.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/35 focus:border-primary/50 transition-all placeholder:text-muted-foreground/60"
                 />
                 <button
                   onClick={isStreaming ? abortStream : handleSend}
                   disabled={(!input.trim() && !isStreaming)}
                   className={cn(
-                    "absolute right-2 p-3 rounded-xl shadow-lg transition-all active:scale-95",
+                    "absolute right-1.5 p-2.5 rounded-lg transition-all active:scale-95",
                     isStreaming
-                      ? "bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/30"
-                      : "bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(31, 129, 118, 0.4)] hover:scale-105 disabled:opacity-30 disabled:scale-100"
+                      ? "bg-rose-500 hover:bg-rose-600 text-white"
+                      : "bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-30"
                   )}
                   aria-label={isStreaming ? "Stop" : "Send message"}
                 >
