@@ -55,9 +55,7 @@ process.on('SIGINT', () => { gracefulExit('SIGINT'); });
 // Ensure data dir
 if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
 
-// ============================================================================
 // Simple JSON File Backend (implements IMemoryBackend interface)
-// ============================================================================
 
 class JsonFileBackend {
   constructor(filePath) {
@@ -147,9 +145,7 @@ class JsonFileBackend {
   }
 }
 
-// ============================================================================
 // Resolve memory package path (local dev or npm installed)
-// ============================================================================
 
 async function loadMemoryPackage() {
   // Strategy 1: Local dev (built dist)
@@ -189,9 +185,7 @@ async function loadMemoryPackage() {
   return null;
 }
 
-// ============================================================================
 // Read config from .claude-flow/config.yaml
-// ============================================================================
 
 function readConfig() {
   const configPath = join(PROJECT_ROOT, '.claude-flow', 'config.yaml');
@@ -226,9 +220,7 @@ function readConfig() {
   }
 }
 
-// ============================================================================
 // Commands
-// ============================================================================
 
 async function doImport() {
   log('Importing auto memory files into bridge...');
@@ -363,9 +355,7 @@ async function doStatus() {
   console.log('');
 }
 
-// ============================================================================
 // Main
-// ============================================================================
 
 const command = process.argv[2] || 'status';
 

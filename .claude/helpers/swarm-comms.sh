@@ -23,9 +23,7 @@ PRIORITY_LOW=3
 BATCH_SIZE=10
 BATCH_TIMEOUT_MS=100
 
-# =============================================================================
 # NON-BLOCKING MESSAGE QUEUE
-# =============================================================================
 
 # Enqueue message (instant return, async processing)
 enqueue() {
@@ -78,9 +76,7 @@ process_queue() {
   echo "$processed"
 }
 
-# =============================================================================
 # MESSAGE BATCHING
-# =============================================================================
 
 # Add to batch (collects messages, flushes when full or timeout)
 batch_add() {
@@ -123,9 +119,7 @@ batch_flush_all() {
   done
 }
 
-# =============================================================================
 # CONNECTION POOLING
-# =============================================================================
 
 # Initialize connection pool
 pool_init() {
@@ -172,9 +166,7 @@ pool_release() {
   fi
 }
 
-# =============================================================================
 # ASYNC PATTERN BROADCAST
-# =============================================================================
 
 # Broadcast pattern to swarm (non-blocking)
 broadcast_pattern_async() {
@@ -200,9 +192,7 @@ EOF
   echo "pattern_broadcast_queued"
 }
 
-# =============================================================================
 # OPTIMIZED CONSENSUS
-# =============================================================================
 
 # Start consensus (non-blocking)
 start_consensus_async() {
@@ -247,9 +237,7 @@ vote_async() {
   ) &
 }
 
-# =============================================================================
 # PERFORMANCE METRICS
-# =============================================================================
 
 get_comms_stats() {
   local queued=$(ls "$QUEUE_DIR"/*.json 2>/dev/null | wc -l | tr -d '[:space:]')
@@ -270,9 +258,7 @@ get_comms_stats() {
   echo "{\"queue\":$queued,\"batch\":$batched,\"patterns\":$patterns,\"consensus\":$consensus,\"pool\":$pool_active}"
 }
 
-# =============================================================================
 # MAIN DISPATCHER
-# =============================================================================
 
 case "${1:-help}" in
   # Queue operations

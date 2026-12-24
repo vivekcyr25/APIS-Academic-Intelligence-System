@@ -134,6 +134,7 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`
 - Always validate user input
 - Use parameterized queries for SQL
 - Sanitize output to prevent XSS
+- NEVER use `# ===...===` or `// ===...===` banner divider comments in code or config files
 
 ### Path Security
 - Validate all file paths

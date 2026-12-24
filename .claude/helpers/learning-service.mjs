@@ -36,9 +36,7 @@ if (!existsSync(DATA_DIR)) {
   mkdirSync(DATA_DIR, { recursive: true });
 }
 
-// =============================================================================
 // Configuration
-// =============================================================================
 
 const CONFIG = {
   // HNSW parameters
@@ -74,9 +72,7 @@ const CONFIG = {
   },
 };
 
-// =============================================================================
 // Database Schema
-// =============================================================================
 
 function initializeDatabase(db) {
   db.exec(`
@@ -164,9 +160,7 @@ function initializeDatabase(db) {
   `);
 }
 
-// =============================================================================
 // HNSW Index (In-Memory with SQLite persistence)
-// =============================================================================
 
 class HNSWIndex {
   constructor(config) {
@@ -443,9 +437,7 @@ class HNSWIndex {
   }
 }
 
-// =============================================================================
 // Embedding Service (ONNX via agentic-flow@alpha OptimizedEmbedder)
-// =============================================================================
 
 class EmbeddingService {
   constructor(config) {
@@ -563,9 +555,7 @@ class EmbeddingService {
   }
 }
 
-// =============================================================================
 // Learning Service
-// =============================================================================
 
 class LearningService {
   constructor() {
@@ -1005,9 +995,7 @@ class LearningService {
   }
 }
 
-// =============================================================================
 // CLI Interface
-// =============================================================================
 
 async function main() {
   const command = process.argv[2] || 'help';
